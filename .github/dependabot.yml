@@ -14,6 +14,50 @@ updates:
       interval: monthly
     cooldown:
       default-days: 7
+    allow:
+      - dependency-type: direct
+      - dependency-name: "leptos*"
+        dependency-type: indirect
+      - dependency-name: "server_fn*"
+        dependency-type: indirect
+      - dependency-name: "reactive_*"
+        dependency-type: indirect
+      - dependency-name: "tachys"
+        dependency-type: indirect
+      - dependency-name: "hydration_context"
+        dependency-type: indirect
+      - dependency-name: "any_spawner"
+        dependency-type: indirect
+      - dependency-name: "throw_error"
+        dependency-type: indirect
+      - dependency-name: "oco_ref"
+        dependency-type: indirect
+      - dependency-name: "tauri*"
+        dependency-type: indirect
+      - dependency-name: "worker-sys"
+        dependency-type: indirect
+    groups:
+      leptos:
+        patterns:
+          - "leptos*"
+          - "server_fn*"
+          - "reactive_*"
+          - "tachys"
+          - "hydration_context"
+          - "any_spawner"
+          - "throw_error"
+          - "oco_ref"
+      tauri:
+        patterns:
+          - "tauri*"
+      wasm-bindgen:
+        patterns:
+          - "wasm-bindgen*"
+          - "js-sys"
+          - "web-sys"
+      worker:
+        patterns:
+          - "worker*"
     labels:
       - "Type: Maintenance"
   - package-ecosystem: github-actions
