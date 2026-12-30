@@ -45,3 +45,8 @@ jobs:
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
       - name: rustfmt
         run: cargo fmt --all --check
+
+  gitleaks:
+    permissions:
+      contents: read
+    uses: 9renpoto/.github/.github/workflows/gitleaks.yml@81b06f8b5d99def3693f6ed344093f1237755cd0
