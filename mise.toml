@@ -1,6 +1,7 @@
 [tools]
 node = "lts"
 rust = "latest"
+"cargo:cargo-sort" = "2.0.2"
 "cargo:trunk" = "0.21.14"
 "cargo:worker-build" = "0.8.5"
 
