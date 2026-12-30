@@ -1,0 +1,17 @@
+amends "package://github.com/jdx/hk/releases/download/v2.7.1/hk@2.7.1#/Config.pkl"
+
+steps {
+  ["cargo-sort"] {
+    glob = "**/Cargo.toml"
+    check = "cargo-sort --check"
+    fix = "cargo-sort"
+  }
+  ["rust-checks"] {
+    glob = "**/*.rs"
+    check = """
+      cargo fmt -- --check &&
+      cargo clippy --bins --tests --examples --all -- -D rust_2018_idioms -D warnings &&
+      cargo test
+      """
+  }
+}

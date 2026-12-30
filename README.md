@@ -20,6 +20,11 @@ mise install
 mise run setup
 ```
 
+Local Git hooks are optional. If you used prek, run `prek uninstall` first.
+With mise activated and the tools installed, run `hk install` if you use hk
+without a global launcher. Rust files trigger formatting checks, Clippy and
+tests. Manifest changes trigger cargo-sort. CI runs independently.
+
 Before deploying to Cloudflare, create a D1 database and replace `database_id` in `wrangler.toml` with the returned ID.
 
 ```bash
